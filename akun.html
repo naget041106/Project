@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akun - YouTube Music Clone</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="mobile.css" media="(max-width: 768px)">
+    <style>
+        /* CSS Khusus Halaman Login / Akun */
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .login-container { 
+            width: 100%; 
+            max-width: 400px; 
+            text-align: center; 
+        }
+
+        .logo-placeholder { 
+            font-size: 40px; 
+            margin-bottom: 20px; 
+            color: #ff0000; /* Disesuaikan jadi merah ala YouTube Music */
+        }
+
+        h1 { 
+            font-size: 32px; 
+            font-weight: 800; 
+            margin-bottom: 30px; 
+            line-height: 1.2; 
+            color: #fff; 
+        }
+
+        .field-label { 
+            text-align: left; 
+            font-size: 14px; 
+            font-weight: 700; 
+            margin-bottom: 8px; 
+            display: block; 
+            color: #fff; 
+        }
+
+        .login-container input { 
+            width: 100%; 
+            padding: 12px; 
+            border-radius: 4px; 
+            border: 1px solid #777; 
+            background: #121212; 
+            color: white; 
+            margin-bottom: 20px; 
+            font-size: 16px; 
+            outline: none;
+        }
+
+        .login-container input:focus {
+            border-color: #3ea6ff;
+        }
+
+        .btn-main { 
+            width: 100%; 
+            padding: 14px; 
+            border-radius: 30px; 
+            border: none; 
+            background: #ff0000; /* Tombol merah ala YouTube */
+            color: white; 
+            font-weight: 700; 
+            font-size: 16px; 
+            cursor: pointer; 
+            margin-bottom: 20px; 
+            transition: background 0.2s;
+        }
+
+        .btn-main:hover {
+            background: #cc0000;
+        }
+
+        .divider-login { 
+            margin: 20px 0; 
+            display: flex; 
+            align-items: center; 
+            color: #777; 
+            font-size: 14px; 
+        }
+
+        .divider-login::before, .divider-login::after { 
+            content: ""; 
+            flex: 1; 
+            height: 1px; 
+            background: #333; 
+            margin: 0 10px; 
+        }
+
+        .btn-social { 
+            width: 100%; 
+            padding: 12px; 
+            border-radius: 30px; 
+            border: 1px solid #444; 
+            background: transparent; 
+            color: white; 
+            font-weight: 700; 
+            font-size: 14px; 
+            cursor: pointer; 
+            margin-bottom: 10px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+            transition: border-color 0.2s;
+        }
+
+        .btn-social:hover { 
+            border-color: white; 
+        }
+        
+        .btn-guest {
+            width: 100%;
+            padding: 12px;
+            border-radius: 30px;
+            border: 1px dashed #777;
+            background: rgba(255, 255, 255, 0.05);
+            color: #aaa;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .btn-guest:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY GELAP SAAT SIDEBAR HP DIBUKA -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR (PANEL MENU UTAMA) -->
+    <div class="sidebar" id="mobileSidebar">
+        <div class="logo-container">
+            <div class="logo-icon">🎵</div>
+            <div class="logo-text">Music</div>
+        </div>
+
+        <div class="sidebar-section-title">Menu Utama</div>
+        
+        <a href="akun.html" class="menu-item active">
+            <span class="menu-icon">👤</span>
+            <span class="menu-text">Akun</span>
+        </a>
+
+        <a href="home.html" class="menu-item">
+            <span class="menu-icon">🏠</span>
+            <span class="menu-text">Beranda</span>
+        </a>
+
+        <a href="#" class="menu-item">
+            <span class="menu-icon">🧭</span>
+            <span class="menu-text">Eksplorasi</span>
+        </a>
+        <a href="#" class="menu-item">
+            <span class="menu-icon">📚</span>
+            <span class="menu-text">Koleksi</span>
+        </a>
+
+        <div class="divider"></div>
+        <button class="playlist-btn">➕ Playlist baru</button>
+
+        <div class="sidebar-section-title">Rekomendasi</div>
+        <div class="sidebar-playlist-item">✨ Playlist otomatis</div>
+
+        <div class="divider"></div>
+        <div class="sidebar-playlist-item">Lofi & Chill Vibes</div>
+        <div class="sidebar-playlist-item">Top Indonesia Hits</div>
+        <div class="sidebar-playlist-item">Semangat Pagi</div>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-content" style="display: flex; flex-direction: column; padding: 0;">
+        
+        <!-- HEADER KHUSUS HP (Otomatis hilang di PC karena mengikuti home.css) -->
+        <div class="mobile-top-header">
+            <button class="hamburger-btn" onclick="toggleSidebar()">☰</button>
+            <div class="mobile-logo">
+                <span class="logo-icon">🎵</span> Music
+            </div>
+            <div style="width: 24px;"></div> <!-- Spacer penyeimbang -->
+        </div>
+
+        <!-- KONTEN FORM LOGIN -->
+        <div class="login-wrapper">
+            <div class="login-container">
+                <div class="logo-placeholder">🎵</div>
+                <h1>Selamat datang</h1>
+                
+                <label class="field-label">Email</label>
+                <input type="text" placeholder="Alamat email atau nama pengguna">
+                
+                <label class="field-label">Kata Sandi</label>
+                <input type="password" placeholder="Masukkan kata sandi">
+                
+                <button class="btn-main">Lanjut</button>
+                
+                <div class="divider-login">atau</div>
+                
+                <button class="btn-social">📱 Lanjutkan dengan nomor telepon</button>
+                <button class="btn-social">🌐 Lanjutkan dengan Google</button>
+                <button class="btn-social">f Lanjutkan dengan Facebook</button>
+
+                <a href="home.html" class="btn-guest">👤 Masuk sebagai Tamu (Guest)</a>
+            </div>
+        </div> 
+    </div>
+
+    <!-- JAVASCRIPT UNTUK SIDEBAR -->
+<script src="home.js"></script>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('mobileSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+    }
+    </script>
+</body>
+</html>
